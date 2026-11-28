@@ -6,7 +6,7 @@
 // データソース: GitHub Actions で定期生成された整形済み JSON（1リクエストのみ）
 // - HTML解析や公式サイトへの直接アクセスは一切行わない
 // - 背景: DrawContext によるサッカーピッチ芝（刈り込み縦縞＋ピッチライン）
-// - 更新目安: 翌朝5時（ListWidget.refreshAfterDate）
+// - 更新目安: 次の05:00または21:30 JST（ListWidget.refreshAfterDate）
 
 // ===== 設定 =====
 const DATA_URL = "https://raw.githubusercontent.com/denikuro777-ship-it/j1-widget-data/main/j1.json";
@@ -147,11 +147,22 @@ function formatMatchDate(dateStr, weekday) {
   return weekday ? `${month}/${day}(${weekday})` : `${month}/${day}`;
 }
 
-function nextRefresh5AM(now) {
-  const nxt = new Date(now.getTime());
-  nxt.setHours(5, 0, 0, 0);
-  if (nxt <= now) nxt.setDate(nxt.getDate() + 1);
-  return nxt;
+function nextRefreshDate(now) {
+  const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
+  const nowMs = now.getTime();
+  const jst = new Date(nowMs + JST_OFFSET_MS);
+  const y = jst.getUTCFullYear();
+  const m = jst.getUTCMonth();
+  const d = jst.getUTCDate();
+  const candidates = [
+    Date.UTC(y, m, d, 5, 0, 0, 0) - JST_OFFSET_MS,
+    Date.UTC(y, m, d, 21, 30, 0, 0) - JST_OFFSET_MS,
+    Date.UTC(y, m, d + 1, 5, 0, 0, 0) - JST_OFFSET_MS
+  ];
+  for (const ts of candidates) {
+    if (ts > nowMs) return new Date(ts);
+  }
+  return new Date(candidates[2]);
 }
 
 // ===== JSON 検証・取得 =====
@@ -168,11 +179,12 @@ function isValidPayload(data) {
 }
 
 async function fetchJ1Data() {
-  const req = new Request(DATA_URL);
+  const req = new Request(DATA_URL + "?t=" + Date.now());
   req.timeoutInterval = REQUEST_TIMEOUT_SEC;
   req.headers = {
     "Accept": "application/json",
-    "User-Agent": "Scriptable-J1Widget/3.0"
+    "User-Agent": "Scriptable-J1Widget/3.0",
+    "Cache-Control": "no-cache"
   };
   const json = await req.loadJSON();
   const status = req.response && req.response.statusCode ? req.response.statusCode : 200;
@@ -260,8 +272,12 @@ function buildWidget(data, stale) {
   const stText = addText(header, statusText, 8.5, statusColor, "regular");
   stText.minimumScaleFactor = 0.75;
   header.addSpacer(6);
-  const reloadBtn = addText(header, "↻", 16, COLORS.sub, "semibold");
+  const reloadBtn = header.addStack();
+  reloadBtn.layoutHorizontally();
+  reloadBtn.centerAlignContent();
+  reloadBtn.setPadding(2, 4, 2, 4);
   reloadBtn.url = "scriptable:///run?scriptName=j1_widget";
+  addText(reloadBtn, "↻", 16, COLORS.sub, "semibold");
 
   // 本体（左: 全20クラブ順位表 / 右: 次の試合 + 得点ランキング）
   const body = w.addStack();
@@ -391,8 +407,8 @@ function buildWidget(data, stale) {
     addText(emptyRow, "データなし", 9, COLORS.sub, "regular");
   }
 
-  // 次回更新目安: 翌朝5時
-  w.refreshAfterDate = nextRefresh5AM(new Date());
+  // 次回更新目安: 次の05:00または21:30（JST）
+  w.refreshAfterDate = nextRefreshDate(new Date());
   return w;
 }
 
@@ -400,12 +416,22 @@ function buildErrorWidget(msg) {
   const w = new ListWidget();
   applyPitchBackground(w);
   w.setPadding(14, 16, 14, 16);
-  addText(w, "J1 順位表", 13, COLORS.text, "bold");
+  const header = w.addStack();
+  header.layoutHorizontally();
+  header.centerAlignContent();
+  addText(header, "J1 順位表", 13, COLORS.text, "bold");
+  header.addSpacer();
+  const reloadBtn = header.addStack();
+  reloadBtn.layoutHorizontally();
+  reloadBtn.centerAlignContent();
+  reloadBtn.setPadding(2, 4, 2, 4);
+  reloadBtn.url = "scriptable:///run?scriptName=j1_widget";
+  addText(reloadBtn, "↻", 16, COLORS.sub, "semibold");
   w.addSpacer(8);
   const t = w.addText(msg);
   t.font = Font.systemFont(11);
   t.textColor = COLORS.sub;
-  w.refreshAfterDate = nextRefresh5AM(new Date());
+  w.refreshAfterDate = nextRefreshDate(new Date());
   return w;
 }
 
