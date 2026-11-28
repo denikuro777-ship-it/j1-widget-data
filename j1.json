@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T13:21:39+09:00",
+  "generatedAt": "2026-11-28T22:41:37+09:00",
   "season": {
     "yearId": 2026,
     "competitionId": 725
@@ -16,21 +16,21 @@
     },
     {
       "rank": 2,
+      "teamId": 11,
+      "slug": "kashiwa",
+      "name": "柏レイソル",
+      "pts": 34,
+      "gd": 12,
+      "fav": null
+    },
+    {
+      "rank": 3,
       "teamId": 10,
       "slug": "hiroshima",
       "name": "サンフレッチェ広島",
       "pts": 32,
-      "gd": 22,
+      "gd": 20,
       "fav": "hiroshima"
-    },
-    {
-      "rank": 3,
-      "teamId": 11,
-      "slug": "kashiwa",
-      "name": "柏レイソル",
-      "pts": 31,
-      "gd": 10,
-      "fav": null
     },
     {
       "rank": 4,
@@ -43,20 +43,20 @@
     },
     {
       "rank": 5,
+      "teamId": 18,
+      "slug": "kobe",
+      "name": "ヴィッセル神戸",
+      "pts": 30,
+      "gd": 10,
+      "fav": null
+    },
+    {
+      "rank": 6,
       "teamId": 21,
       "slug": "kawasakif",
       "name": "川崎フロンターレ",
       "pts": 28,
       "gd": 6,
-      "fav": null
-    },
-    {
-      "rank": 6,
-      "teamId": 18,
-      "slug": "kobe",
-      "name": "ヴィッセル神戸",
-      "pts": 27,
-      "gd": 8,
       "fav": null
     },
     {
@@ -73,7 +73,7 @@
       "teamId": 1,
       "slug": "kashima",
       "name": "鹿島アントラーズ",
-      "pts": 24,
+      "pts": 25,
       "gd": 5,
       "fav": null
     },
@@ -82,7 +82,7 @@
       "teamId": 42,
       "slug": "okayama",
       "name": "ファジアーノ岡山",
-      "pts": 23,
+      "pts": 24,
       "gd": -3,
       "fav": null
     },
@@ -92,7 +92,7 @@
       "slug": "urawa",
       "name": "浦和レッズ",
       "pts": 23,
-      "gd": -7,
+      "gd": -8,
       "fav": null
     },
     {
@@ -100,8 +100,8 @@
       "teamId": 24,
       "slug": "kyoto",
       "name": "京都サンガF.C.",
-      "pts": 19,
-      "gd": -3,
+      "pts": 22,
+      "gd": 0,
       "fav": null
     },
     {
@@ -115,24 +115,33 @@
     },
     {
       "rank": 13,
-      "teamId": 20,
-      "slug": "cosaka",
-      "name": "セレッソ大阪",
+      "teamId": 7,
+      "slug": "shimizu",
+      "name": "清水エスパルス",
       "pts": 18,
-      "gd": -12,
+      "gd": -14,
       "fav": null
     },
     {
       "rank": 14,
-      "teamId": 2,
-      "slug": "chiba",
-      "name": "ジェフユナイテッド千葉",
-      "pts": 16,
-      "gd": -8,
+      "teamId": 20,
+      "slug": "cosaka",
+      "name": "セレッソ大阪",
+      "pts": 18,
+      "gd": -15,
       "fav": null
     },
     {
       "rank": 15,
+      "teamId": 2,
+      "slug": "chiba",
+      "name": "ジェフユナイテッド千葉",
+      "pts": 16,
+      "gd": -10,
+      "fav": null
+    },
+    {
+      "rank": 16,
       "teamId": 4,
       "slug": "tokyov",
       "name": "東京ヴェルディ",
@@ -141,21 +150,12 @@
       "fav": "tokyov"
     },
     {
-      "rank": 16,
+      "rank": 17,
       "teamId": 94,
       "slug": "mito",
       "name": "水戸ホーリーホック",
       "pts": 15,
       "gd": -12,
-      "fav": null
-    },
-    {
-      "rank": 17,
-      "teamId": 7,
-      "slug": "shimizu",
-      "name": "清水エスパルス",
-      "pts": 15,
-      "gd": -15,
       "fav": null
     },
     {
@@ -201,20 +201,20 @@
     },
     {
       "rank": 2,
+      "name": "ラファエル・エリアス",
+      "club": "京都サンガF.C.",
+      "goals": 10
+    },
+    {
+      "rank": 2,
       "name": "鈴木章斗",
       "club": "サンフレッチェ広島",
       "goals": 10
     },
     {
-      "rank": 4,
+      "rank": 5,
       "name": "瀬川祐輔",
       "club": "柏レイソル",
-      "goals": 8
-    },
-    {
-      "rank": 4,
-      "name": "マルシーニョ",
-      "club": "川崎フロンターレ",
       "goals": 8
     }
   ],
@@ -223,21 +223,21 @@
       "teamId": 10,
       "slug": "hiroshima",
       "name": "サンフレッチェ広島",
-      "rank": 2,
+      "rank": 3,
       "pts": 32,
       "next": {
-        "date": "2026-11-28",
-        "weekday": "土",
-        "time": "16:00",
-        "opponent": "柏レイソル",
-        "venue": "A"
+        "date": "2026-12-06",
+        "weekday": "日",
+        "time": "14:00",
+        "opponent": "ヴィッセル神戸",
+        "venue": "H"
       }
     },
     {
       "teamId": 4,
       "slug": "tokyov",
       "name": "東京ヴェルディ",
-      "rank": 15,
+      "rank": 16,
       "pts": 15,
       "next": {
         "date": "2026-11-29",
