@@ -245,6 +245,18 @@ function addRightCell(parent, str, width, size, color, weight, minScale) {
   return t;
 }
 
+function getRunScriptUrl() {
+  try {
+    if (typeof Script !== "undefined" && typeof Script.name === "function") {
+      const name = Script.name();
+      if (name) {
+        return "scriptable:///run?scriptName=" + encodeURIComponent(name) + "&action=refresh";
+      }
+    }
+  } catch (e) {}
+  return "scriptable:///";
+}
+
 // ===== ウィジェット構築 =====
 function buildWidget(data, stale) {
   const w = new ListWidget();
@@ -276,7 +288,7 @@ function buildWidget(data, stale) {
   reloadBtn.layoutHorizontally();
   reloadBtn.centerAlignContent();
   reloadBtn.setPadding(2, 4, 2, 4);
-  reloadBtn.url = "scriptable:///run?scriptName=j1_widget";
+  reloadBtn.url = getRunScriptUrl();
   addText(reloadBtn, "↻", 16, COLORS.sub, "semibold");
 
   // 本体（左: 全20クラブ順位表 / 右: 次の試合 + 得点ランキング）
@@ -425,7 +437,7 @@ function buildErrorWidget(msg) {
   reloadBtn.layoutHorizontally();
   reloadBtn.centerAlignContent();
   reloadBtn.setPadding(2, 4, 2, 4);
-  reloadBtn.url = "scriptable:///run?scriptName=j1_widget";
+  reloadBtn.url = getRunScriptUrl();
   addText(reloadBtn, "↻", 16, COLORS.sub, "semibold");
   w.addSpacer(8);
   const t = w.addText(msg);
@@ -460,11 +472,15 @@ async function main() {
     widget = buildErrorWidget("表示エラー: " + (e && e.message ? e.message : String(e)));
   }
 
-  if (config.runsInWidget) {
-    Script.setWidget(widget);
-  } else {
-    await widget.presentLarge();
-    App.close();
+  Script.setWidget(widget);
+  const isRefreshAction = (typeof args !== "undefined" && args.queryParameters && args.queryParameters.action === "refresh");
+  if (!config.runsInWidget) {
+    if (!isRefreshAction) {
+      await widget.presentLarge();
+    }
+    if (typeof App !== "undefined" && App.close) {
+      App.close();
+    }
   }
   Script.complete();
 }
