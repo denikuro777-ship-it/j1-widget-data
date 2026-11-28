@@ -17,12 +17,8 @@ const cachePath = fm.joinPath(fm.documentsDirectory(), CACHE_NAME);
 async function fetchLatestCode() {
   const req = new Request(CODE_URL + "?t=" + Date.now());
   req.timeoutInterval = 10;
-  req.headers = {
-    "Cache-Control": "no-cache"
-  };
   const text = await req.loadString();
-  const status = req.response && req.response.statusCode ? req.response.statusCode : 200;
-  if (status < 400 && text && text.includes(CODE_MARKER)) {
+  if (text && text.includes(CODE_MARKER)) {
     fm.writeString(cachePath, text);
     return text;
   }
@@ -49,14 +45,9 @@ if (mainCode) {
   await new AsyncFunction(mainCode)();
 } else {
   const w = new ListWidget();
-  w.url = "scriptable:///run?scriptName=j1_widget";
   const t = w.addText("J1ウィジェット：コードを取得できませんでした。Wi-Fi接続後にScriptableで開き直してください。");
   t.font = Font.systemFont(11);
-  if (config.runsInWidget) {
-    Script.setWidget(w);
-  } else {
-    await w.presentLarge();
-    App.close();
-  }
+  if (config.runsInWidget) Script.setWidget(w);
+  else await w.presentMedium();
   Script.complete();
 }
