@@ -260,7 +260,7 @@ function buildWidget(data, stale) {
   const stText = addText(header, statusText, 8.5, statusColor, "regular");
   stText.minimumScaleFactor = 0.75;
   header.addSpacer(6);
-  const reloadBtn = addText(header, "↻", 11, COLORS.sub, "regular");
+  const reloadBtn = addText(header, "↻", 16, COLORS.sub, "semibold");
   reloadBtn.url = "scriptable:///run?scriptName=j1_widget";
 
   // 本体（左: 全20クラブ順位表 / 右: 次の試合 + 得点ランキング）
