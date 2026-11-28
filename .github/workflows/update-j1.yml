@@ -1,0 +1,39 @@
+name: Update J1 Data
+
+on:
+  schedule:
+    # 04:30 JST (19:30 UTC)
+    - cron: '30 19 * * *'
+    # 21:00 JST (12:00 UTC)
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-j1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch and generate j1.json
+        run: python tools/fetch_j1.py
+
+      - name: Commit and push j1.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add j1.json
+          if ! git diff --cached --quiet -- j1.json; then
+            git commit -m "Update J1 data"
+            git push
+          else
+            echo "No changes in j1.json; skipping commit."
+          fi
