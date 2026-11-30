@@ -1,9 +1,10 @@
 {
-  "generatedAt": "2026-11-30T21:00:33+09:00",
+  "generatedAt": "2026-11-30T22:51:04+09:00",
   "season": {
     "yearId": 2026,
     "competitionId": 725
   },
+  "completedMatchday": 17,
   "standings": [
     {
       "rank": 1,
@@ -225,6 +226,15 @@
       "name": "サンフレッチェ広島",
       "rank": 4,
       "pts": 32,
+      "last": {
+        "date": "2026-11-28",
+        "weekday": "土",
+        "opponent": "柏レイソル",
+        "home": false,
+        "scoreFor": 1,
+        "scoreAgainst": 3,
+        "result": "L"
+      },
       "next": {
         "date": "2026-12-06",
         "weekday": "日",
@@ -239,6 +249,15 @@
       "name": "東京ヴェルディ",
       "rank": 18,
       "pts": 15,
+      "last": {
+        "date": "2026-11-29",
+        "weekday": "日",
+        "opponent": "FC町田ゼルビア",
+        "home": false,
+        "scoreFor": 1,
+        "scoreAgainst": 4,
+        "result": "L"
+      },
       "next": {
         "date": "2026-12-05",
         "weekday": "土",

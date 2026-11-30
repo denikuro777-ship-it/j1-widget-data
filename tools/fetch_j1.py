@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Fetch J1 League standings, top scorers, and favorite clubs' next matches
-from the official J.League Data Site and write normalized JSON to j1.json.
+"""Fetch J1 League standings, top scorers, completed matchday, and favorite clubs'
+last/next matches from the official J.League Data Site and write normalized JSON to j1.json.
 
 Standard library only (no pip dependencies).
 """
@@ -253,7 +253,7 @@ def parse_matches_html(
     page_html: str,
     now_jst: datetime,
     full_by_slug: dict[str, str],
-) -> dict[int, dict[str, Any]]:
+) -> tuple[int | None, dict[int, dict[str, Any]], dict[int, dict[str, Any]]]:
     tbody = extract_first_tbody(
         page_html,
         r"<table[^>]*class=[\"'][^\"']*search-table[^\"']*[\"'][^>]*>[\s\S]*?</table>",
@@ -262,6 +262,9 @@ def parse_matches_html(
         raise RuntimeError("試合日程のテーブル (class=search-table) が見つかりませんでした")
 
     upcoming_by_slug: dict[str, tuple[datetime, dict[str, Any]]] = {}
+    last_by_slug: dict[str, tuple[tuple[datetime, int], dict[str, Any]]] = {}
+    matchday_total: dict[int, int] = {}
+    matchday_scored: dict[int, int] = {}
     parsed_match_rows = 0
     parsed_slug_rows = 0
 
@@ -269,6 +272,18 @@ def parse_matches_html(
         cells = extract_cells(row_html)
         if len(cells) < 8:
             continue
+
+        sec_text = to_half_width_ascii(strip_tags(cells[2]))
+        sec_m = re.search(r"第(\d+)節", sec_text)
+        matchday = int(sec_m.group(1)) if sec_m else None
+
+        score_text = to_half_width_ascii(strip_tags(cells[6]))
+        score_m = re.match(r"^(\d+)\s*-\s*(\d+)$", score_text)
+
+        if matchday is not None:
+            matchday_total[matchday] = matchday_total.get(matchday, 0) + 1
+            if score_m is not None:
+                matchday_scored[matchday] = matchday_scored.get(matchday, 0) + 1
 
         home_slug = extract_club_slug(cells[5])
         away_slug = extract_club_slug(cells[7])
@@ -284,19 +299,61 @@ def parse_matches_html(
         if home_slug or away_slug:
             parsed_slug_rows += 1
 
-        # 結果済み・中止・延期を除外（未実施は "vs" または空）
-        score = to_half_width_ascii(strip_tags(cells[6])).lower()
-        if score and score != "vs":
-            continue
-
         year = 2000 + int(dm.group(1))
         month = int(dm.group(2))
         day = int(dm.group(3))
         wd = get_jst_weekday(year, month, day)
+        date_iso = f"{year:04d}-{month:02d}-{day:02d}"
 
         ko_text = to_half_width_ascii(strip_tags(cells[4]))
         km = re.match(r"^(\d{1,2}):(\d{2})$", ko_text)
         ko: str | None = f"{int(km.group(1)):02d}:{km.group(2)}" if km else None
+
+        # 完了済み試合（最終スコア確定済み）→ お気に入りクラブの直近結果候補
+        if score_m is not None:
+            home_score = int(score_m.group(1))
+            away_score = int(score_m.group(2))
+            if ko is not None:
+                hh, mm = (int(p) for p in ko.split(":"))
+                last_sort_dt = datetime(year, month, day, hh, mm, 0, tzinfo=JST)
+            else:
+                last_sort_dt = datetime(year, month, day, 0, 0, 0, tzinfo=JST)
+            last_sort_key = (last_sort_dt, matchday or 0)
+
+            completed_candidates = (
+                (home_slug, away_slug, away_short, True, home_score, away_score),
+                (away_slug, home_slug, home_short, False, away_score, home_score),
+            )
+            for slug, opp_slug, opp_short, is_home, sf, sa in completed_candidates:
+                if slug not in FAV_SLUGS:
+                    continue
+                prev = last_by_slug.get(slug)
+                if prev is None or last_sort_key > prev[0]:
+                    opponent = full_by_slug.get(opp_slug) or opp_short or "未定"
+                    if sf > sa:
+                        result = "W"
+                    elif sf < sa:
+                        result = "L"
+                    else:
+                        result = "D"
+                    last_by_slug[slug] = (
+                        last_sort_key,
+                        {
+                            "date": date_iso,
+                            "weekday": wd,
+                            "opponent": opponent,
+                            "home": is_home,
+                            "scoreFor": sf,
+                            "scoreAgainst": sa,
+                            "result": result,
+                        },
+                    )
+            continue
+
+        # 結果済み・中止・延期を除外（未実施は "vs" または空）
+        score_lower = score_text.lower()
+        if score_lower and score_lower != "vs":
+            continue
 
         # JST 基準で未完了かどうか判定（キックオフ後3時間以内は当日試合として保持）
         if ko is not None:
@@ -310,7 +367,6 @@ def parse_matches_html(
         if cutoff_dt < now_jst:
             continue
 
-        date_iso = f"{year:04d}-{month:02d}-{day:02d}"
         candidates = (
             (home_slug, away_slug, away_short, "H"),
             (away_slug, home_slug, home_short, "A"),
@@ -334,13 +390,26 @@ def parse_matches_html(
 
     if parsed_match_rows == 0 or parsed_slug_rows == 0:
         raise RuntimeError("試合日程の行またはクラブ識別子を解析できませんでした")
+    if not matchday_total:
+        raise RuntimeError("試合日程の節番号を解析できませんでした")
 
+    completed_matchdays = [
+        md
+        for md, total in matchday_total.items()
+        if total > 0 and matchday_scored.get(md, 0) == total
+    ]
+    completed_matchday: int | None = max(completed_matchdays) if completed_matchdays else None
+
+    last_by_team_id: dict[int, dict[str, Any]] = {}
     next_by_team_id: dict[int, dict[str, Any]] = {}
     for fav in FAV_CLUBS:
-        found = upcoming_by_slug.get(fav["slug"])
-        if found is not None:
-            next_by_team_id[fav["teamId"]] = found[1]
-    return next_by_team_id
+        found_last = last_by_slug.get(fav["slug"])
+        if found_last is not None:
+            last_by_team_id[fav["teamId"]] = found_last[1]
+        found_next = upcoming_by_slug.get(fav["slug"])
+        if found_next is not None:
+            next_by_team_id[fav["teamId"]] = found_next[1]
+    return completed_matchday, last_by_team_id, next_by_team_id
 
 
 # ===== データ取得・構築オーケストレーション =====
@@ -395,16 +464,17 @@ def build_j1_payload(now_jst: datetime | None = None) -> dict[str, Any]:
     if not scorers:
         raise RuntimeError("得点ランキング (SFRT09) の解析結果が0件でした")
 
-    # 4. SFMS01/search 応援クラブ日程取得（失敗時は例外送出し既存JSONを守る）
-    team_params = "&".join(f"team_ids={c['teamId']}" for c in FAV_CLUBS)
+    # 4. SFMS01/search 全試合日程・結果取得（完了節算出 + 応援クラブの直近結果/次戦抽出）
     matches_url = (
         f"{JLEAGUE_BASE}/SFMS01/search"
         f"?competition_years={season['yearId']}&competition_frame_ids=1"
-        f"&competition_ids={season['competitionId']}&{team_params}"
+        f"&competition_ids={season['competitionId']}"
         f"&home_away_select=0&tv_relay_station_name="
     )
     matches_html = fetch_text(matches_url)
-    next_by_team_id = parse_matches_html(matches_html, now, full_by_slug)
+    completed_matchday, last_by_team_id, next_by_team_id = parse_matches_html(
+        matches_html, now, full_by_slug
+    )
 
     # 5. favorites 構築（広島・東京V）
     favorites: list[dict[str, Any]] = []
@@ -425,6 +495,7 @@ def build_j1_payload(now_jst: datetime | None = None) -> dict[str, Any]:
                 "name": name,
                 "rank": st["rank"] if st else None,
                 "pts": st["pts"] if st else None,
+                "last": last_by_team_id.get(team_id),
                 "next": next_by_team_id.get(team_id),
             }
         )
@@ -432,6 +503,7 @@ def build_j1_payload(now_jst: datetime | None = None) -> dict[str, Any]:
     return {
         "generatedAt": now.replace(microsecond=0).isoformat(),
         "season": season,
+        "completedMatchday": completed_matchday,
         "standings": standings,
         "scorers": scorers,
         "favorites": favorites,
@@ -502,6 +574,7 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"[OK] Wrote {output_path} "
         f"(season={payload['season']['yearId']}/{payload['season']['competitionId']}, "
+        f"completedMatchday={payload['completedMatchday']}, "
         f"standings={len(payload['standings'])}, "
         f"scorers={len(payload['scorers'])}, "
         f"favorites={len(payload['favorites'])})"

@@ -1,7 +1,6 @@
 // J1リーグ ホーム画面ウィジェット（Scriptable 大サイズ用・サーバー配信方式）
-// 左: J1全20クラブ順位表（公式正式名称表示・広島/東京Vをハイライト）
-// 右上: サンフレッチェ広島・東京ヴェルディの次の試合と現在の順位・勝点
-// 右下: 得点ランキング上位5人
+// 左: J1全20クラブ順位表（公式正式名称表示・広島/東京Vをハイライト・完了節表示）
+// 右: サンフレッチェ広島・東京ヴェルディの順位/勝点・前節の結果・次の試合
 //
 // データソース: GitHub Actions で定期生成された整形済み JSON（1リクエストのみ）
 // - HTML解析や公式サイトへの直接アクセスは一切行わない
@@ -12,7 +11,6 @@
 const DATA_URL = "https://raw.githubusercontent.com/denikuro777-ship-it/j1-widget-data/main/j1.json";
 const CACHE_FILENAME = "j1_widget_cache_v3.json";
 const REQUEST_TIMEOUT_SEC = 20;
-const SCORER_LIMIT = 5;
 
 // 応援クラブの配色（芝背景上で判別しやすい高コントラスト配色）
 const FAV_STYLES = {
@@ -52,6 +50,9 @@ const COLORS = {
   sub: new Color("#d5ecdd"),
   favSub: new Color("#f0f9f3"),
   warn: new Color("#fde047"),
+  win: new Color("#86efac"),
+  draw: new Color("#fde047"),
+  loss: new Color("#fda4af"),
   acl: new Color("#8ad8ff"),
   rel: new Color("#fda4af"),
   card: new Color("#061a0d", 0.56),
@@ -173,7 +174,6 @@ function isValidPayload(data) {
     typeof data.generatedAt === "string" &&
     Array.isArray(data.standings) &&
     data.standings.length > 0 &&
-    Array.isArray(data.scorers) &&
     Array.isArray(data.favorites)
   );
 }
@@ -257,6 +257,27 @@ function getRunScriptUrl() {
   return "scriptable:///";
 }
 
+function getResultVisual(last) {
+  let res = last && typeof last.result === "string" ? last.result.toUpperCase() : "";
+  if (!res && last && Number.isFinite(last.scoreFor) && Number.isFinite(last.scoreAgainst)) {
+    res = last.scoreFor > last.scoreAgainst ? "W" : (last.scoreFor < last.scoreAgainst ? "L" : "D");
+  }
+  if (res === "W") return { mark: "○", color: COLORS.win };
+  if (res === "D") return { mark: "△", color: COLORS.draw };
+  if (res === "L") return { mark: "●", color: COLORS.loss };
+  return { mark: "・", color: COLORS.text };
+}
+
+function formatLastMatchSummary(last) {
+  const { mark } = getResultVisual(last);
+  const scorePart = (Number.isFinite(last.scoreFor) && Number.isFinite(last.scoreAgainst))
+    ? `${last.scoreFor}-${last.scoreAgainst}`
+    : "-";
+  const oppName = last.opponent || "未定";
+  const haPart = typeof last.home === "boolean" ? ` (${last.home ? "H" : "A"})` : "";
+  return `${mark} ${scorePart} ${oppName}${haPart}`;
+}
+
 // ===== ウィジェット構築 =====
 function buildWidget(data, stale) {
   const w = new ListWidget();
@@ -268,7 +289,13 @@ function buildWidget(data, stale) {
   const header = w.addStack();
   header.layoutHorizontally();
   header.centerAlignContent();
-  addText(header, "J1 順位表", 12.5, COLORS.text, "bold");
+  const titleText = addText(header, "J1 順位表", 12.5, COLORS.text, "bold");
+  titleText.minimumScaleFactor = 0.85;
+  if (Number.isInteger(data.completedMatchday) && data.completedMatchday > 0) {
+    header.addSpacer(5);
+    const mdText = addText(header, `第${data.completedMatchday}節終了時点`, 8.5, COLORS.sub, "semibold");
+    mdText.minimumScaleFactor = 0.72;
+  }
   header.addSpacer();
 
   const stamp = formatUpdatedStamp(data.generatedAt);
@@ -282,7 +309,7 @@ function buildWidget(data, stale) {
     statusColor = COLORS.sub;
   }
   const stText = addText(header, statusText, 8.5, statusColor, "regular");
-  stText.minimumScaleFactor = 0.75;
+  stText.minimumScaleFactor = 0.72;
   header.addSpacer(6);
   const reloadBtn = header.addStack();
   reloadBtn.layoutHorizontally();
@@ -291,7 +318,7 @@ function buildWidget(data, stale) {
   reloadBtn.url = getRunScriptUrl();
   addText(reloadBtn, "↻", 16, COLORS.sub, "semibold");
 
-  // 本体（左: 全20クラブ順位表 / 右: 次の試合 + 得点ランキング）
+  // 本体（左: 全20クラブ順位表 / 右: お気に入り2チームの前節結果・次の試合）
   const body = w.addStack();
   body.layoutHorizontally();
   body.spacing = 7;
@@ -341,15 +368,14 @@ function buildWidget(data, stale) {
     addRightCell(row, gdStr, 28, 8.5, gdColor, "regular", 0.70);
   }
 
-  // 右カラム: 次の試合 + 得点ランキング
+  // 右カラム: お気に入り2チーム（前節の結果 + 次の試合）
   const side = body.addStack();
   side.layoutVertically();
   side.size = new Size(122, 0);
-  side.spacing = 4;
+  side.spacing = 8;
 
-  addText(side, "次の試合", 8.5, COLORS.sub, "semibold");
-
-  for (const fav of data.favorites) {
+  const favorites = Array.isArray(data.favorites) ? data.favorites : [];
+  for (const fav of favorites) {
     const style = FAV_STYLES[fav.slug] || DEFAULT_FAV_STYLE;
     const card = side.addStack();
     card.layoutVertically();
@@ -357,12 +383,12 @@ function buildWidget(data, stale) {
     card.cornerRadius = 8;
     card.borderColor = new Color(style.border, 0.72);
     card.borderWidth = 1;
-    card.setPadding(5, 6, 5, 6);
+    card.setPadding(7, 6, 7, 6);
     card.spacing = 2;
 
     // 1行目: 応援クラブ正式名称を横幅いっぱいで表示
-    const titleText = addText(card, fav.name || fav.slug || "", 9.5, new Color(style.accent), "bold");
-    titleText.minimumScaleFactor = 0.68;
+    const clubTitle = addText(card, fav.name || fav.slug || "", 10, new Color(style.accent), "bold");
+    clubTitle.minimumScaleFactor = 0.68;
 
     // 2行目: 現在の順位・勝点
     if (Number.isFinite(fav.rank) && Number.isFinite(fav.pts)) {
@@ -370,7 +396,26 @@ function buildWidget(data, stale) {
       statText.minimumScaleFactor = 0.80;
     }
 
-    // 3〜4行目: 次の試合（日時・対戦相手の正式名称＋H/A）
+    // 前節の結果
+    card.addSpacer(4);
+    const last = fav.last;
+    if (last) {
+      const lastDateLabel = last.date ? formatMatchDate(last.date, last.weekday) : "";
+      const lastLabel = lastDateLabel ? `前節 ${lastDateLabel}` : "前節";
+      const lastHeadText = addText(card, lastLabel, 7.5, COLORS.sub, "semibold");
+      lastHeadText.minimumScaleFactor = 0.80;
+
+      const { color: resColor } = getResultVisual(last);
+      const lastText = addText(card, formatLastMatchSummary(last), 8.5, resColor, "semibold");
+      lastText.minimumScaleFactor = 0.55;
+    } else {
+      addText(card, "前節", 7.5, COLORS.sub, "semibold");
+      addText(card, "結果なし", 8, COLORS.sub, "regular");
+    }
+
+    // 次の試合（日時・対戦相手の正式名称＋H/A）
+    card.addSpacer(4);
+    addText(card, "次の試合", 7.5, COLORS.sub, "semibold");
     const nx = fav.next;
     if (nx) {
       const dateLabel = formatMatchDate(nx.date, nx.weekday);
@@ -379,44 +424,12 @@ function buildWidget(data, stale) {
       dtText.minimumScaleFactor = 0.80;
 
       const oppName = nx.opponent || "未定";
-      const venuePart = nx.venue ? `（${nx.venue}）` : "";
+      const venuePart = nx.venue ? ` (${nx.venue})` : "";
       const vsText = addText(card, `vs ${oppName}${venuePart}`, 8.5, COLORS.text, "semibold");
-      vsText.minimumScaleFactor = 0.60;
+      vsText.minimumScaleFactor = 0.58;
     } else {
-      addText(card, "日程未定", 8.5, COLORS.sub, "regular");
+      addText(card, "日程未定", 8, COLORS.sub, "regular");
     }
-    side.addSpacer(2);
-  }
-
-  addText(side, "得点ランキング", 8.5, COLORS.sub, "semibold");
-  const scBox = side.addStack();
-  scBox.layoutVertically();
-  scBox.backgroundColor = COLORS.card;
-  scBox.cornerRadius = 8;
-  scBox.borderColor = COLORS.cardBorder;
-  scBox.borderWidth = 1;
-  scBox.setPadding(5, 0, 5, 6);
-  scBox.spacing = 2;
-
-  if (data.scorers && data.scorers.length > 0) {
-    for (const s of data.scorers.slice(0, SCORER_LIMIT)) {
-      const r = scBox.addStack();
-      r.layoutHorizontally();
-      r.centerAlignContent();
-      // 上位5名（1桁）用: 8pt Spacer + 9pt = 17pt（左パディングも兼ねる）
-      addRightCell(r, String(s.rank), 17, 8.5, COLORS.sub, "semibold", 0.80);
-      r.addSpacer(3);
-      const pText = addText(r, s.name || "", 9, COLORS.text, "regular");
-      pText.minimumScaleFactor = 0.65;
-      r.addSpacer();
-      const gText = addText(r, String(s.goals), 9, COLORS.text, "semibold");
-      gText.rightAlignText();
-      gText.minimumScaleFactor = 0.80;
-    }
-  } else {
-    const emptyRow = scBox.addStack();
-    emptyRow.setPadding(0, 6, 0, 0);
-    addText(emptyRow, "データなし", 9, COLORS.sub, "regular");
   }
 
   // 次回更新目安: 次の05:00または21:30（JST）
