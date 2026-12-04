@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T05:14:00+09:00",
+  "generatedAt": "2026-12-04T21:00:32+09:00",
   "season": {
     "yearId": 2026,
     "competitionId": 725
@@ -11,8 +11,8 @@
       "teamId": 22,
       "slug": "ftokyo",
       "name": "FC東京",
-      "pts": 38,
-      "gd": 28,
+      "pts": 41,
+      "gd": 29,
       "fav": null
     },
     {
@@ -57,7 +57,7 @@
       "slug": "kawasakif",
       "name": "川崎フロンターレ",
       "pts": 28,
-      "gd": 5,
+      "gd": 4,
       "fav": null
     },
     {
@@ -198,16 +198,16 @@
       "rank": 2,
       "name": "長倉幹樹",
       "club": "FC東京",
-      "goals": 10
+      "goals": 11
     },
     {
-      "rank": 2,
+      "rank": 3,
       "name": "ラファエル・エリアス",
       "club": "京都サンガF.C.",
       "goals": 10
     },
     {
-      "rank": 2,
+      "rank": 3,
       "name": "鈴木章斗",
       "club": "サンフレッチェ広島",
       "goals": 10
