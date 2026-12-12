@@ -48,7 +48,7 @@ python3 tools/fetch_j1.py -o /path/to/output.json
     { "rank": 1, "teamId": 22, "slug": "ftokyo", "name": "FC東京", "pts": 37, "gd": 28, "fav": null }
   ],
   "scorers": [
-    { "rank": 1, "name": "レオ・セアラ", "club": "鹿島アントラーズ", "goals": 13 }
+    { "rank": 1, "name": "レオ・セアラ", "club": "鹿島アントラーズ", "clubSlug": "kashima", "fav": null, "goals": 13 }
   ],
   "favorites": [
     {
@@ -70,8 +70,18 @@ python3 tools/fetch_j1.py -o /path/to/output.json
 ```
 
 - `standings`: J1 全20クラブ（`fav` は `"hiroshima"` | `"tokyov"` | `null`）
-- `scorers`: 得点ランキング上位最大5名
-- `favorites`: 応援クラブ（広島・東京V）の2件。次戦が無い場合 `next` は `null`、キックオフ時刻未定の場合 `next.time` は `null`
+- `scorers`: Jリーグ公式データサイト（`SFRT09/search`、`number=20`）から取得した得点ランキング上位20名（境界順位の同率選手も優先して含む・上限50名、`clubSlug` は公式クラブスラッグ、`fav` は `"hiroshima"` | `"tokyov"` | `null`）
+- `favorites`: 応援クラブ（広島・東京V）の2件。前節結果（`last`）・次戦（`next`）が無い場合は `null`、キックオフ時刻未定の場合 `next.time` は `null`
+
+## ウィジェットサイズ別表示（`config.widgetFamily` 対応）
+
+`j1_main.js` は配置したウィジェットサイズと端末画面サイズ（`Device.screenSize()`）からフォント・行高・余白ベースで利用可能高さを算出し、得点ランキングの表示行数をレイアウトが崩れない最大行数まで自動調整します（同率順位で切れる場合は同率全員の収容・応援クラブ所属選手の優先表示に配慮）。
+
+- **Large**: 左に J1 全20クラブ順位表、右上に応援クラブ2カード（順位・勝点・前節結果・次戦）、右下に得点ランキング（端末に応じて約 7〜12 名）
+- **Medium**: 2カラム得点ランキング専用表示（クラブ略称付き、端末に応じて約 16〜20 名）
+- **Small**: 1カラム得点ランキング専用表示（端末に応じて約 8〜11 名）
+- **ExtraLarge（iPad）**: 3カラム表示（順位表＋応援クラブ2カード＋得点ランキング約 22 名）
+- 応援クラブ（サンフレッチェ広島・東京ヴェルディ）所属選手はクラブカラーの背景・枠線・`★` で強調表示します。
 
 ## 保守
 
