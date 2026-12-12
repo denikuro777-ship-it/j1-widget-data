@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:41:26+09:00",
+  "generatedAt": "2026-12-12T19:11:59+09:00",
   "season": {
     "yearId": 2026,
     "competitionId": 725
@@ -17,6 +17,15 @@
     },
     {
       "rank": 2,
+      "teamId": 45,
+      "slug": "machida",
+      "name": "FC町田ゼルビア",
+      "pts": 37,
+      "gd": 24,
+      "fav": null
+    },
+    {
+      "rank": 3,
       "teamId": 11,
       "slug": "kashiwa",
       "name": "柏レイソル",
@@ -25,21 +34,12 @@
       "fav": null
     },
     {
-      "rank": 3,
-      "teamId": 45,
-      "slug": "machida",
-      "name": "FC町田ゼルビア",
-      "pts": 34,
-      "gd": 23,
-      "fav": null
-    },
-    {
       "rank": 4,
       "teamId": 18,
       "slug": "kobe",
       "name": "ヴィッセル神戸",
       "pts": 33,
-      "gd": 11,
+      "gd": 10,
       "fav": null
     },
     {
@@ -116,6 +116,24 @@
     },
     {
       "rank": 13,
+      "teamId": 7,
+      "slug": "shimizu",
+      "name": "清水エスパルス",
+      "pts": 22,
+      "gd": -13,
+      "fav": null
+    },
+    {
+      "rank": 14,
+      "teamId": 9,
+      "slug": "gosaka",
+      "name": "ガンバ大阪",
+      "pts": 19,
+      "gd": -7,
+      "fav": null
+    },
+    {
+      "rank": 15,
       "teamId": 2,
       "slug": "chiba",
       "name": "ジェフユナイテッド千葉",
@@ -124,7 +142,7 @@
       "fav": null
     },
     {
-      "rank": 14,
+      "rank": 16,
       "teamId": 94,
       "slug": "mito",
       "name": "水戸ホーリーホック",
@@ -133,40 +151,22 @@
       "fav": null
     },
     {
-      "rank": 15,
-      "teamId": 7,
-      "slug": "shimizu",
-      "name": "清水エスパルス",
-      "pts": 19,
-      "gd": -14,
-      "fav": null
-    },
-    {
-      "rank": 16,
+      "rank": 17,
       "teamId": 20,
       "slug": "cosaka",
       "name": "セレッソ大阪",
       "pts": 19,
-      "gd": -15,
+      "gd": -16,
       "fav": null
     },
     {
-      "rank": 17,
+      "rank": 18,
       "teamId": 4,
       "slug": "tokyov",
       "name": "東京ヴェルディ",
       "pts": 18,
-      "gd": -13,
+      "gd": -14,
       "fav": "tokyov"
-    },
-    {
-      "rank": 18,
-      "teamId": 9,
-      "slug": "gosaka",
-      "name": "ガンバ大阪",
-      "pts": 16,
-      "gd": -8,
-      "fav": null
     },
     {
       "rank": 19,
@@ -390,6 +390,14 @@
     },
     {
       "rank": 12,
+      "name": "武藤嘉紀",
+      "club": "ヴィッセル神戸",
+      "clubSlug": "kobe",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 12,
       "name": "小松蓮",
       "club": "ヴィッセル神戸",
       "clubSlug": "kobe",
@@ -465,22 +473,22 @@
       "teamId": 4,
       "slug": "tokyov",
       "name": "東京ヴェルディ",
-      "rank": 17,
+      "rank": 18,
       "pts": 18,
       "last": {
-        "date": "2026-12-05",
-        "weekday": "土",
-        "opponent": "京都サンガF.C.",
-        "home": true,
-        "scoreFor": 1,
-        "scoreAgainst": 0,
-        "result": "W"
-      },
-      "next": {
         "date": "2026-12-12",
         "weekday": "土",
-        "time": "16:00",
         "opponent": "ガンバ大阪",
+        "home": false,
+        "scoreFor": 0,
+        "scoreAgainst": 1,
+        "result": "L"
+      },
+      "next": {
+        "date": "2026-12-19",
+        "weekday": "土",
+        "time": "15:00",
+        "opponent": "鹿島アントラーズ",
         "venue": "A"
       }
     }
