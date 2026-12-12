@@ -22,7 +22,8 @@ from urllib.request import Request, urlopen
 
 JLEAGUE_BASE = "https://data.j-league.or.jp"
 REQUEST_TIMEOUT_SEC = 20
-SCORER_LIMIT = 5
+SCORER_LIMIT = 20
+SCORER_MAX_WITH_TIES = 50
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) j1-widget-data/1.0"
 
 JST = timezone(timedelta(hours=9))
@@ -237,16 +238,50 @@ def parse_scorers_html(page_html: str, full_by_slug: dict[str, str]) -> list[dic
         if not name or goals is None:
             continue
 
+        fav: str | None = club_slug if club_slug in FAV_SLUGS else None
+
         scorers.append(
             {
                 "rank": rank if rank is not None else len(scorers) + 1,
                 "name": name,
                 "club": club,
+                "clubSlug": club_slug,
+                "fav": fav,
                 "goals": goals,
             }
         )
 
-    return scorers[:SCORER_LIMIT]
+    if len(scorers) <= SCORER_LIMIT:
+        return scorers
+
+    # SCORER_LIMIT 番目の選手と同率順位の選手は切らずにすべて含める
+    # （シーズン序盤などで同率が極端に多い場合のみ SCORER_MAX_WITH_TIES で上限保護し、
+    #  上限超過時は応援クラブ所属選手を優先して残す）
+    cutoff_rank = scorers[SCORER_LIMIT - 1]["rank"]
+    cutoff_goals = scorers[SCORER_LIMIT - 1]["goals"]
+    end = SCORER_LIMIT
+    while (
+        end < len(scorers)
+        and scorers[end]["rank"] == cutoff_rank
+        and scorers[end]["goals"] == cutoff_goals
+    ):
+        end += 1
+
+    if end <= SCORER_MAX_WITH_TIES:
+        return scorers[:end]
+
+    tie_start = SCORER_LIMIT - 1
+    while (
+        tie_start > 0
+        and scorers[tie_start - 1]["rank"] == cutoff_rank
+        and scorers[tie_start - 1]["goals"] == cutoff_goals
+    ):
+        tie_start -= 1
+    head = scorers[:tie_start]
+    tied = scorers[tie_start:end]
+    remaining = max(0, SCORER_MAX_WITH_TIES - len(head))
+    tied_prioritized = [s for s in tied if s["fav"]] + [s for s in tied if not s["fav"]]
+    return head + tied_prioritized[:remaining]
 
 
 def parse_matches_html(
@@ -453,7 +488,7 @@ def build_j1_payload(now_jst: datetime | None = None) -> dict[str, Any]:
         if entry["slug"]:
             standing_by_slug[entry["slug"]] = entry
 
-    # 3. SFRT09/search 得点ランキング上位5取得（失敗時は例外送出し既存JSONを守る）
+    # 3. SFRT09/search 得点ランキング上位取得（SCORER_LIMIT連動・同率順位含む。失敗時は例外送出し既存JSONを守る）
     scorers_url = (
         f"{JLEAGUE_BASE}/SFRT09/search"
         f"?competition_year_id={season['yearId']}&competition_id=1"
