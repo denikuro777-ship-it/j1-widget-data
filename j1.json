@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T12:22:04+09:00",
+  "generatedAt": "2026-12-13T17:00:22+09:00",
   "season": {
     "yearId": 2026,
     "competitionId": 725
@@ -453,20 +453,20 @@
       "rank": 5,
       "pts": 32,
       "last": {
-        "date": "2026-12-06",
-        "weekday": "日",
-        "opponent": "ヴィッセル神戸",
-        "home": true,
-        "scoreFor": 0,
-        "scoreAgainst": 1,
-        "result": "L"
-      },
-      "next": {
         "date": "2026-12-13",
         "weekday": "日",
-        "time": "14:00",
         "opponent": "鹿島アントラーズ",
-        "venue": "H"
+        "home": true,
+        "scoreFor": 3,
+        "scoreAgainst": 1,
+        "result": "W"
+      },
+      "next": {
+        "date": "2026-12-19",
+        "weekday": "土",
+        "time": "14:00",
+        "opponent": "名古屋グランパス",
+        "venue": "A"
       }
     },
     {
