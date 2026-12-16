@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T21:00:29+09:00",
+  "generatedAt": "2026-12-17T04:30:37+09:00",
   "season": {
     "yearId": 2026,
     "competitionId": 725
@@ -21,7 +21,7 @@
       "slug": "kashiwa",
       "name": "柏レイソル",
       "pts": 38,
-      "gd": 13,
+      "gd": 12,
       "fav": null
     },
     {
@@ -30,7 +30,7 @@
       "slug": "machida",
       "name": "FC町田ゼルビア",
       "pts": 37,
-      "gd": 24,
+      "gd": 23,
       "fav": null
     },
     {
@@ -71,20 +71,20 @@
     },
     {
       "rank": 8,
+      "teamId": 1,
+      "slug": "kashima",
+      "name": "鹿島アントラーズ",
+      "pts": 28,
+      "gd": 3,
+      "fav": null
+    },
+    {
+      "rank": 9,
       "teamId": 42,
       "slug": "okayama",
       "name": "ファジアーノ岡山",
       "pts": 26,
       "gd": -3,
-      "fav": null
-    },
-    {
-      "rank": 9,
-      "teamId": 1,
-      "slug": "kashima",
-      "name": "鹿島アントラーズ",
-      "pts": 25,
-      "gd": 2,
       "fav": null
     },
     {
@@ -116,6 +116,15 @@
     },
     {
       "rank": 13,
+      "teamId": 9,
+      "slug": "gosaka",
+      "name": "ガンバ大阪",
+      "pts": 22,
+      "gd": -6,
+      "fav": null
+    },
+    {
+      "rank": 14,
       "teamId": 2,
       "slug": "chiba",
       "name": "ジェフユナイテッド千葉",
@@ -124,7 +133,7 @@
       "fav": null
     },
     {
-      "rank": 14,
+      "rank": 15,
       "teamId": 7,
       "slug": "shimizu",
       "name": "清水エスパルス",
@@ -133,21 +142,12 @@
       "fav": null
     },
     {
-      "rank": 15,
+      "rank": 16,
       "teamId": 94,
       "slug": "mito",
       "name": "水戸ホーリーホック",
       "pts": 20,
       "gd": -11,
-      "fav": null
-    },
-    {
-      "rank": 16,
-      "teamId": 9,
-      "slug": "gosaka",
-      "name": "ガンバ大阪",
-      "pts": 19,
-      "gd": -7,
       "fav": null
     },
     {
@@ -194,7 +194,7 @@
       "club": "鹿島アントラーズ",
       "clubSlug": "kashima",
       "fav": null,
-      "goals": 13
+      "goals": 14
     },
     {
       "rank": 2,
@@ -383,6 +383,14 @@
     {
       "rank": 14,
       "name": "イッサム・ジェバリ",
+      "club": "ガンバ大阪",
+      "clubSlug": "gosaka",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 14,
+      "name": "デニス・ヒュメット",
       "club": "ガンバ大阪",
       "clubSlug": "gosaka",
       "fav": null,
