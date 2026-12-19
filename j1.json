@@ -1,70 +1,70 @@
 {
-  "generatedAt": "2026-12-19T07:54:03+09:00",
+  "generatedAt": "2026-12-19T21:00:34+09:00",
   "season": {
     "yearId": 2026,
     "competitionId": 725
   },
-  "completedMatchday": 19,
+  "completedMatchday": 20,
   "standings": [
     {
       "rank": 1,
       "teamId": 22,
       "slug": "ftokyo",
       "name": "FC東京",
-      "pts": 44,
+      "pts": 45,
       "gd": 31,
       "fav": null
     },
     {
       "rank": 2,
+      "teamId": 10,
+      "slug": "hiroshima",
+      "name": "サンフレッチェ広島",
+      "pts": 38,
+      "gd": 25,
+      "fav": "hiroshima"
+    },
+    {
+      "rank": 3,
       "teamId": 11,
       "slug": "kashiwa",
       "name": "柏レイソル",
       "pts": 38,
-      "gd": 12,
-      "fav": null
-    },
-    {
-      "rank": 3,
-      "teamId": 45,
-      "slug": "machida",
-      "name": "FC町田ゼルビア",
-      "pts": 37,
-      "gd": 23,
+      "gd": 8,
       "fav": null
     },
     {
       "rank": 4,
-      "teamId": 10,
-      "slug": "hiroshima",
-      "name": "サンフレッチェ広島",
-      "pts": 35,
-      "gd": 21,
-      "fav": "hiroshima"
+      "teamId": 45,
+      "slug": "machida",
+      "name": "FC町田ゼルビア",
+      "pts": 37,
+      "gd": 22,
+      "fav": null
     },
     {
       "rank": 5,
       "teamId": 18,
       "slug": "kobe",
       "name": "ヴィッセル神戸",
-      "pts": 33,
-      "gd": 10,
+      "pts": 36,
+      "gd": 11,
       "fav": null
     },
     {
       "rank": 6,
-      "teamId": 5,
-      "slug": "yokohamafm",
-      "name": "横浜F・マリノス",
-      "pts": 31,
-      "gd": 8,
+      "teamId": 21,
+      "slug": "kawasakif",
+      "name": "川崎フロンターレ",
+      "pts": 34,
+      "gd": 11,
       "fav": null
     },
     {
       "rank": 7,
-      "teamId": 21,
-      "slug": "kawasakif",
-      "name": "川崎フロンターレ",
+      "teamId": 5,
+      "slug": "yokohamafm",
+      "name": "横浜F・マリノス",
       "pts": 31,
       "gd": 7,
       "fav": null
@@ -74,8 +74,8 @@
       "teamId": 1,
       "slug": "kashima",
       "name": "鹿島アントラーズ",
-      "pts": 28,
-      "gd": 3,
+      "pts": 31,
+      "gd": 4,
       "fav": null
     },
     {
@@ -84,52 +84,52 @@
       "slug": "okayama",
       "name": "ファジアーノ岡山",
       "pts": 26,
-      "gd": -3,
+      "gd": -7,
       "fav": null
     },
     {
       "rank": 10,
-      "teamId": 3,
-      "slug": "urawa",
-      "name": "浦和レッズ",
-      "pts": 24,
-      "gd": -11,
+      "teamId": 24,
+      "slug": "kyoto",
+      "name": "京都サンガF.C.",
+      "pts": 25,
+      "gd": 1,
       "fav": null
     },
     {
       "rank": 11,
-      "teamId": 8,
-      "slug": "nagoya",
-      "name": "名古屋グランパス",
-      "pts": 23,
-      "gd": -6,
+      "teamId": 9,
+      "slug": "gosaka",
+      "name": "ガンバ大阪",
+      "pts": 25,
+      "gd": -5,
       "fav": null
     },
     {
       "rank": 12,
-      "teamId": 24,
-      "slug": "kyoto",
-      "name": "京都サンガF.C.",
-      "pts": 22,
-      "gd": -3,
-      "fav": null
-    },
-    {
-      "rank": 13,
-      "teamId": 9,
-      "slug": "gosaka",
-      "name": "ガンバ大阪",
-      "pts": 22,
+      "teamId": 2,
+      "slug": "chiba",
+      "name": "ジェフユナイテッド千葉",
+      "pts": 25,
       "gd": -6,
       "fav": null
     },
     {
+      "rank": 13,
+      "teamId": 3,
+      "slug": "urawa",
+      "name": "浦和レッズ",
+      "pts": 25,
+      "gd": -11,
+      "fav": null
+    },
+    {
       "rank": 14,
-      "teamId": 2,
-      "slug": "chiba",
-      "name": "ジェフユナイテッド千葉",
-      "pts": 22,
-      "gd": -7,
+      "teamId": 8,
+      "slug": "nagoya",
+      "name": "名古屋グランパス",
+      "pts": 23,
+      "gd": -10,
       "fav": null
     },
     {
@@ -137,7 +137,7 @@
       "teamId": 7,
       "slug": "shimizu",
       "name": "清水エスパルス",
-      "pts": 22,
+      "pts": 23,
       "gd": -13,
       "fav": null
     },
@@ -146,7 +146,7 @@
       "teamId": 94,
       "slug": "mito",
       "name": "水戸ホーリーホック",
-      "pts": 20,
+      "pts": 21,
       "gd": -11,
       "fav": null
     },
@@ -156,7 +156,7 @@
       "slug": "cosaka",
       "name": "セレッソ大阪",
       "pts": 19,
-      "gd": -16,
+      "gd": -17,
       "fav": null
     },
     {
@@ -165,7 +165,7 @@
       "slug": "tokyov",
       "name": "東京ヴェルディ",
       "pts": 18,
-      "gd": -14,
+      "gd": -15,
       "fav": "tokyov"
     },
     {
@@ -173,7 +173,7 @@
       "teamId": 47,
       "slug": "nagasaki",
       "name": "V・ファーレン長崎",
-      "pts": 15,
+      "pts": 16,
       "gd": -8,
       "fav": null
     },
@@ -182,7 +182,7 @@
       "teamId": 23,
       "slug": "fukuoka",
       "name": "アビスパ福岡",
-      "pts": 8,
+      "pts": 9,
       "gd": -17,
       "fav": null
     }
@@ -194,15 +194,7 @@
       "club": "鹿島アントラーズ",
       "clubSlug": "kashima",
       "fav": null,
-      "goals": 14
-    },
-    {
-      "rank": 2,
-      "name": "長倉幹樹",
-      "club": "FC東京",
-      "clubSlug": "ftokyo",
-      "fav": null,
-      "goals": 11
+      "goals": 15
     },
     {
       "rank": 2,
@@ -210,23 +202,23 @@
       "club": "サンフレッチェ広島",
       "clubSlug": "hiroshima",
       "fav": "hiroshima",
+      "goals": 12
+    },
+    {
+      "rank": 3,
+      "name": "長倉幹樹",
+      "club": "FC東京",
+      "clubSlug": "ftokyo",
+      "fav": null,
       "goals": 11
     },
     {
-      "rank": 4,
+      "rank": 3,
       "name": "ラファエル・エリアス",
       "club": "京都サンガF.C.",
       "clubSlug": "kyoto",
       "fav": null,
-      "goals": 10
-    },
-    {
-      "rank": 5,
-      "name": "瀬川祐輔",
-      "club": "柏レイソル",
-      "clubSlug": "kashiwa",
-      "fav": null,
-      "goals": 8
+      "goals": 11
     },
     {
       "rank": 5,
@@ -234,10 +226,18 @@
       "club": "川崎フロンターレ",
       "clubSlug": "kawasakif",
       "fav": null,
+      "goals": 9
+    },
+    {
+      "rank": 6,
+      "name": "瀬川祐輔",
+      "club": "柏レイソル",
+      "clubSlug": "kashiwa",
+      "fav": null,
       "goals": 8
     },
     {
-      "rank": 5,
+      "rank": 6,
       "name": "谷村海那",
       "club": "横浜F・マリノス",
       "clubSlug": "yokohamafm",
@@ -245,7 +245,7 @@
       "goals": 8
     },
     {
-      "rank": 5,
+      "rank": 6,
       "name": "大迫勇也",
       "club": "ヴィッセル神戸",
       "clubSlug": "kobe",
@@ -277,7 +277,23 @@
       "goals": 7
     },
     {
-      "rank": 12,
+      "rank": 9,
+      "name": "伊藤達哉",
+      "club": "川崎フロンターレ",
+      "clubSlug": "kawasakif",
+      "fav": null,
+      "goals": 7
+    },
+    {
+      "rank": 9,
+      "name": "鮎川峻",
+      "club": "サンフレッチェ広島",
+      "clubSlug": "hiroshima",
+      "fav": "hiroshima",
+      "goals": 7
+    },
+    {
+      "rank": 14,
       "name": "西村拓真",
       "club": "FC町田ゼルビア",
       "clubSlug": "machida",
@@ -285,100 +301,12 @@
       "goals": 6
     },
     {
-      "rank": 12,
-      "name": "鮎川峻",
-      "club": "サンフレッチェ広島",
-      "clubSlug": "hiroshima",
-      "fav": "hiroshima",
-      "goals": 6
-    },
-    {
-      "rank": 14,
-      "name": "渡邉新太",
-      "club": "水戸ホーリーホック",
-      "clubSlug": "mito",
-      "fav": null,
-      "goals": 5
-    },
-    {
-      "rank": 14,
-      "name": "木本恭生",
-      "club": "水戸ホーリーホック",
-      "clubSlug": "mito",
-      "fav": null,
-      "goals": 5
-    },
-    {
-      "rank": 14,
-      "name": "マテウス・サヴィオ",
-      "club": "浦和レッズ",
-      "clubSlug": "urawa",
-      "fav": null,
-      "goals": 5
-    },
-    {
-      "rank": 14,
-      "name": "遠藤渓太",
-      "club": "柏レイソル",
-      "clubSlug": "kashiwa",
-      "fav": null,
-      "goals": 5
-    },
-    {
-      "rank": 14,
-      "name": "久保藤次郎",
-      "club": "柏レイソル",
-      "clubSlug": "kashiwa",
-      "fav": null,
-      "goals": 5
-    },
-    {
-      "rank": 14,
-      "name": "山内日向汰",
-      "club": "柏レイソル",
-      "clubSlug": "kashiwa",
-      "fav": null,
-      "goals": 5
-    },
-    {
-      "rank": 14,
-      "name": "マルセロ・ヒアン",
-      "club": "FC東京",
-      "clubSlug": "ftokyo",
-      "fav": null,
-      "goals": 5
-    },
-    {
-      "rank": 14,
-      "name": "ダニ・ゴメス",
-      "club": "FC東京",
-      "clubSlug": "ftokyo",
-      "fav": null,
-      "goals": 5
-    },
-    {
-      "rank": 14,
-      "name": "テテ・イェンギ",
-      "club": "FC町田ゼルビア",
-      "clubSlug": "machida",
-      "fav": null,
-      "goals": 5
-    },
-    {
-      "rank": 14,
-      "name": "伊藤達哉",
-      "club": "川崎フロンターレ",
-      "clubSlug": "kawasakif",
-      "fav": null,
-      "goals": 5
-    },
-    {
       "rank": 14,
       "name": "新井晴樹",
       "club": "京都サンガF.C.",
       "clubSlug": "kyoto",
       "fav": null,
-      "goals": 5
+      "goals": 6
     },
     {
       "rank": 14,
@@ -386,23 +314,7 @@
       "club": "ガンバ大阪",
       "clubSlug": "gosaka",
       "fav": null,
-      "goals": 5
-    },
-    {
-      "rank": 14,
-      "name": "デニス・ヒュメット",
-      "club": "ガンバ大阪",
-      "clubSlug": "gosaka",
-      "fav": null,
-      "goals": 5
-    },
-    {
-      "rank": 14,
-      "name": "櫻川ソロモン",
-      "club": "セレッソ大阪",
-      "clubSlug": "cosaka",
-      "fav": null,
-      "goals": 5
+      "goals": 6
     },
     {
       "rank": 14,
@@ -410,23 +322,7 @@
       "club": "ヴィッセル神戸",
       "clubSlug": "kobe",
       "fav": null,
-      "goals": 5
-    },
-    {
-      "rank": 14,
-      "name": "小松蓮",
-      "club": "ヴィッセル神戸",
-      "clubSlug": "kobe",
-      "fav": null,
-      "goals": 5
-    },
-    {
-      "rank": 14,
-      "name": "河野孝汰",
-      "club": "ファジアーノ岡山",
-      "clubSlug": "okayama",
-      "fav": null,
-      "goals": 5
+      "goals": 6
     },
     {
       "rank": 14,
@@ -434,10 +330,146 @@
       "club": "V・ファーレン長崎",
       "clubSlug": "nagasaki",
       "fav": null,
+      "goals": 6
+    },
+    {
+      "rank": 19,
+      "name": "渡邉新太",
+      "club": "水戸ホーリーホック",
+      "clubSlug": "mito",
+      "fav": null,
       "goals": 5
     },
     {
-      "rank": 14,
+      "rank": 19,
+      "name": "木本恭生",
+      "club": "水戸ホーリーホック",
+      "clubSlug": "mito",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 19,
+      "name": "マテウス・サヴィオ",
+      "club": "浦和レッズ",
+      "clubSlug": "urawa",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 19,
+      "name": "遠藤渓太",
+      "club": "柏レイソル",
+      "clubSlug": "kashiwa",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 19,
+      "name": "久保藤次郎",
+      "club": "柏レイソル",
+      "clubSlug": "kashiwa",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 19,
+      "name": "山内日向汰",
+      "club": "柏レイソル",
+      "clubSlug": "kashiwa",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 19,
+      "name": "マルセロ・ヒアン",
+      "club": "FC東京",
+      "clubSlug": "ftokyo",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 19,
+      "name": "ダニ・ゴメス",
+      "club": "FC東京",
+      "clubSlug": "ftokyo",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 19,
+      "name": "テテ・イェンギ",
+      "club": "FC町田ゼルビア",
+      "clubSlug": "machida",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 19,
+      "name": "脇坂泰斗",
+      "club": "川崎フロンターレ",
+      "clubSlug": "kawasakif",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 19,
+      "name": "二田理央",
+      "club": "横浜F・マリノス",
+      "clubSlug": "yokohamafm",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 19,
+      "name": "ジャーメイン良",
+      "club": "清水エスパルス",
+      "clubSlug": "shimizu",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 19,
+      "name": "デニス・ヒュメット",
+      "club": "ガンバ大阪",
+      "clubSlug": "gosaka",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 19,
+      "name": "櫻川ソロモン",
+      "club": "セレッソ大阪",
+      "clubSlug": "cosaka",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 19,
+      "name": "小松蓮",
+      "club": "ヴィッセル神戸",
+      "clubSlug": "kobe",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 19,
+      "name": "河野孝汰",
+      "club": "ファジアーノ岡山",
+      "clubSlug": "okayama",
+      "fav": null,
+      "goals": 5
+    },
+    {
+      "rank": 19,
+      "name": "セバスティアン・アレー",
+      "club": "サンフレッチェ広島",
+      "clubSlug": "hiroshima",
+      "fav": "hiroshima",
+      "goals": 5
+    },
+    {
+      "rank": 19,
       "name": "チアゴ・サンタナ",
       "club": "V・ファーレン長崎",
       "clubSlug": "nagasaki",
@@ -445,7 +477,7 @@
       "goals": 5
     },
     {
-      "rank": 14,
+      "rank": 19,
       "name": "マテウス・ジェズス",
       "club": "V・ファーレン長崎",
       "clubSlug": "nagasaki",
@@ -458,23 +490,23 @@
       "teamId": 10,
       "slug": "hiroshima",
       "name": "サンフレッチェ広島",
-      "rank": 4,
-      "pts": 35,
+      "rank": 2,
+      "pts": 38,
       "last": {
-        "date": "2026-12-13",
-        "weekday": "日",
-        "opponent": "鹿島アントラーズ",
-        "home": true,
-        "scoreFor": 3,
-        "scoreAgainst": 1,
+        "date": "2026-12-19",
+        "weekday": "土",
+        "opponent": "名古屋グランパス",
+        "home": false,
+        "scoreFor": 4,
+        "scoreAgainst": 0,
         "result": "W"
       },
       "next": {
-        "date": "2026-12-19",
+        "date": "2027-02-13",
         "weekday": "土",
         "time": "14:00",
-        "opponent": "名古屋グランパス",
-        "venue": "A"
+        "opponent": "ファジアーノ岡山",
+        "venue": "H"
       }
     },
     {
@@ -484,20 +516,20 @@
       "rank": 18,
       "pts": 18,
       "last": {
-        "date": "2026-12-12",
+        "date": "2026-12-19",
         "weekday": "土",
-        "opponent": "ガンバ大阪",
+        "opponent": "鹿島アントラーズ",
         "home": false,
-        "scoreFor": 0,
-        "scoreAgainst": 1,
+        "scoreFor": 1,
+        "scoreAgainst": 2,
         "result": "L"
       },
       "next": {
-        "date": "2026-12-19",
-        "weekday": "土",
-        "time": "15:00",
-        "opponent": "鹿島アントラーズ",
-        "venue": "A"
+        "date": "2027-02-14",
+        "weekday": "日",
+        "time": "14:00",
+        "opponent": "浦和レッズ",
+        "venue": "H"
       }
     }
   ]
